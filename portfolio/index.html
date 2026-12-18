@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Henrique Pfeifer | Portfólio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --primary: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Cabeçalho / Navegação */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Seções */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 1.5rem 4rem;
+      text-align: left;
+    }
+
+    .hero span {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      margin: 0.5rem 0 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #0f172a;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    /* Grid de Projetos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .card .btn {
+      align-self: flex-start;
+      margin-top: 1.25rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background-color: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Habilidades e Experiência */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .exp-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .exp-box h3 {
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-box .subtitle {
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .exp-box ul {
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .exp-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Contato e Rodapé */
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      color: var(--muted);
+    }
+
+    .contact-info a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Henrique Pfeifer</div>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="sobre" class="hero">
+    <span>Sistemas de Informação • TI & Logística</span>
+    <h1>Henrique William Duarte Pfeifer</h1>
+    <p>
+      Estudante de Sistemas de Informação na UNISUAM (2º período) com experiência prática em rotinas administrativas,
+      auditoria de dados, atendimento digital e operações logísticas. Desenvolvo soluções web com HTML, CSS, JavaScript e Inteligência Artificial.
+    </p>
+    <div class="hero-actions">
+      <a href="#projetos" class="btn">Ver Projetos</a>
+      <a href="#contato" class="btn btn-outline">Falar comigo</a>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <h2>Projetos de Tecnologia</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>PortoTech AI</h3>
+        <p>Interface de chat web que simula o atendimento automatizado de um terminal portuário para consultas operacionais, cargas e devoluções de container.</p>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Google Gemini</span>
+        </div>
+        <a href="https://github.com/henriquepfeifer10-crypto" class="btn btn-small" target="_blank" rel="noopener">Ver código</a>
+      </div>
+
+      <div class="card">
+        <h3>Rapidex Pro</h3>
+        <p>Dashboard web para gerenciamento e acompanhamento de fretes operacionais, com persistência de dados salva diretamente no navegador.</p>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <a href="https://github.com/henriquepfeifer10-crypto" class="btn btn-small" target="_blank" rel="noopener">Ver código</a>
+      </div>
+
+      <div class="card">
+        <h3>Contagem Regressiva Interativa</h3>
+        <p>Aplicação interativa focada em lógica de programação e estruturas condicionais para gestão de tempo e engajamento de equipes.</p>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <a href="https://github.com/henriquepfeifer10-crypto/MEU-PROJETO-HTML" class="btn btn-small" target="_blank" rel="noopener">Ver código</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <h2>Experiência em Destaque</h2>
+    <div class="exp-box">
+      <h3>Auxiliar Administrativo</h3>
+      <span class="subtitle">Moda Brasil • Rotinas Administrativas, Dados e Suporte</span>
+      <ul>
+        <li>Consolidação e auditoria de relatórios no Excel e WPS Office (pedidos incorretos, devoluções e métricas comerciais de upsell).</li>
+        <li>Atendimento e triagem de solicitações via chat corporativo (Duoke), resolvendo problemas operacionais com agilidade.</li>
+        <li>Roteiro e edição de vídeo instrucional corporativo sobre prevenção a incêndios e uso de extintores.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <h2>Habilidades Técnicas</h2>
+    <div class="skills-list">
+      <div class="skill-item">HTML5</div>
+      <div class="skill-item">CSS3</div>
+      <div class="skill-item">JavaScript (Básico)</div>
+      <div class="skill-item">Engenharia de Prompt (Gemini)</div>
+      <div class="skill-item">Excel & WPS Office</div>
+      <div class="skill-item">Atendimento Digital (Duoke)</div>
+      <div class="skill-item">Photoshop (Básico)</div>
+      <div class="skill-item">Pacote Office & Windows</div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <div class="contact-info">
+      <div>📍 Rio de Janeiro, RJ (Habilitação B)</div>
+      <div>📧 <a href="mailto:henriquepfeifer10@gmail.com">henriquepfeifer10@gmail.com</a></div>
+      <div>📱 <a href="https://wa.me/5521981368123" target="_blank" rel="noopener">(21) 98136-8123</a></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Henrique William Duarte Pfeifer. Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>
